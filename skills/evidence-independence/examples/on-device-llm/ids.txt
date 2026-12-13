@@ -1,0 +1,6 @@
+# on-device LLM benchmarking
+arXiv:2403.12844
+2402.14905
+https://arxiv.org/abs/2406.10290
+2406.06282
+10.1038/s41586-021-03819-2

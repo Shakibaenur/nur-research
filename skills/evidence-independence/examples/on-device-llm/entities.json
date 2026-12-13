@@ -1,0 +1,241 @@
+{
+  "_claim": "Large language models can run on smartphones at practical speed and accuracy.",
+  "_aliases": {
+    "arc": [
+      "arc-easy",
+      "arc-challenge",
+      "arc easy",
+      "arc challenge"
+    ],
+    "mistral-7b": [
+      "mistral-7b-instruct",
+      "mistralai-7b"
+    ]
+  },
+  "P01": {
+    "role": "mixed",
+    "role_quote": "Quantization drastically reduces memory requirements and renders execution viable, but at a non-negligible accuracy cost.",
+    "entities": [
+      {
+        "type": "code",
+        "name": "llama.cpp",
+        "canonical": "llama.cpp",
+        "quote": "GPU acceleration has been used for MLC-LLM and llama.cpp when it yielded performance benefits."
+      },
+      {
+        "type": "code",
+        "name": "MLC-LLM",
+        "canonical": "mlc-llm",
+        "quote": "GPU acceleration has been used for MLC-LLM and llama.cpp when it yielded performance benefits."
+      },
+      {
+        "type": "code",
+        "name": "LM-Evaluation Harness",
+        "canonical": "lm-evaluation-harness",
+        "quote": "We leveraged the LM-Evaluation Harness (Gao et al., 2021)"
+      },
+      {
+        "type": "code",
+        "name": "MELT",
+        "canonical": "melt",
+        "quote": "we created MELT as a benchmarking framework"
+      },
+      {
+        "type": "benchmark",
+        "name": "HellaSwag",
+        "canonical": "hellaswag",
+        "quote": "HellaSwag (Zellers et al., 2019)"
+      },
+      {
+        "type": "benchmark",
+        "name": "Winogrande",
+        "canonical": "winogrande",
+        "quote": "Winogrande (Sakaguchi et al., 2021)"
+      },
+      {
+        "type": "benchmark",
+        "name": "TruthfulQA",
+        "canonical": "truthfulqa",
+        "quote": "(c) TruthfulQA"
+      },
+      {
+        "type": "model",
+        "name": "TinyLlama-1.1B",
+        "canonical": "tinyllama-1.1b",
+        "quote": "TinyLlama/TinyLlama-1.1B-Chat-v0.5"
+      },
+      {
+        "type": "model",
+        "name": "Mistral-7B",
+        "canonical": "mistral-7b",
+        "quote": "mistralai/Mistral-7B-Instruct-v0.1"
+      }
+    ],
+    "notes": "Measurement study; devices are the authors' own phones and Jetsons."
+  },
+  "P02": {
+    "role": "supports",
+    "role_quote": "highlighting the capability of small models for common on-device use cases",
+    "entities": [
+      {
+        "type": "benchmark",
+        "name": "ARC-easy / ARC-challenge",
+        "canonical": "arc",
+        "quote": "including ARC-easy, ARC-challenge (Clark et al., 2018)"
+      },
+      {
+        "type": "benchmark",
+        "name": "HellaSwag",
+        "canonical": "hellaswag",
+        "quote": "HellaSwag (Zellers et al., 2019)"
+      },
+      {
+        "type": "benchmark",
+        "name": "WinoGrande",
+        "canonical": "winogrande",
+        "quote": "WinoGrande (Sakaguchi et al., 2021)"
+      },
+      {
+        "type": "benchmark",
+        "name": "TQA (TriviaQA)",
+        "canonical": "triviaqa",
+        "quote": "We evaluate pre-trained models on the TQA question answering benchmark (Joshi et al., 2017)"
+      },
+      {
+        "type": "benchmark",
+        "name": "AlpacaEval",
+        "canonical": "alpacaeval",
+        "quote": "We evaluate two benchmarks: AlpacaEval (Li et al., 2023)"
+      },
+      {
+        "type": "benchmark",
+        "name": "MT-Bench",
+        "canonical": "mt-bench",
+        "quote": "and MT-Bench (Zheng et al., 2023), a multi-run chat benchmark"
+      },
+      {
+        "type": "dataset",
+        "name": "synthetic API-calling dataset",
+        "canonical": "mobilellm-api-calling-synthetic",
+        "own_data": true,
+        "quote": "we create a synthetic dataset with 5000 training samples and 2500 testing samples"
+      }
+    ]
+  },
+  "P03": {
+    "role": "supports",
+    "role_quote": "quantization has emerged as a practical, heuristic approach to reduce precision of model weights with seemingly little penalty to performance",
+    "entities": [
+      {
+        "type": "benchmark",
+        "name": "Databricks-dolly",
+        "canonical": "databricks-dolly",
+        "quote": "for which we use the Databricks-dolly [11] and HotpotQA [44] datasets"
+      },
+      {
+        "type": "benchmark",
+        "name": "HotpotQA",
+        "canonical": "hotpotqa",
+        "quote": "for which we use the Databricks-dolly [11] and HotpotQA [44] datasets"
+      },
+      {
+        "type": "benchmark",
+        "name": "VQA-v2",
+        "canonical": "vqa-v2",
+        "quote": "Among them, VQA-v2 [15], VizWiz [16], GQA [20], and TextVQA [34]"
+      },
+      {
+        "type": "benchmark",
+        "name": "GQA",
+        "canonical": "gqa",
+        "quote": "Among them, VQA-v2 [15], VizWiz [16], GQA [20], and TextVQA [34]"
+      },
+      {
+        "type": "code",
+        "name": "llama.cpp",
+        "canonical": "llama.cpp",
+        "quote": "Inference with Huggingface provides the performance of the original pre-trained models. (2) Llama.cpp"
+      },
+      {
+        "type": "model",
+        "name": "Llama 2 7B",
+        "canonical": "llama-2-7b",
+        "quote": "Llama 2 7B"
+      },
+      {
+        "type": "model",
+        "name": "Gemma 7B",
+        "canonical": "gemma-7b",
+        "quote": "Gemma 7B"
+      },
+      {
+        "type": "model",
+        "name": "Phi 2",
+        "canonical": "phi-2",
+        "quote": "Phi 2 3B"
+      }
+    ],
+    "notes": "MMLU, AlpacaEval and MT-Bench appear only in related work here, so they are not recorded."
+  },
+  "P04": {
+    "role": "supports",
+    "role_quote": "First system to run large models like TurboSparse-Mixtral-47B on mobile, at 11.68 tokens/s",
+    "entities": [
+      {
+        "type": "benchmark",
+        "name": "ARC / MMLU / GSM8K",
+        "canonical": "arc",
+        "quote": "The evaluation metrics include Arc Challenge [16], Arc Easy, MMLU [25], and GSM8K [17] benchmarks."
+      },
+      {
+        "type": "benchmark",
+        "name": "MMLU",
+        "canonical": "mmlu",
+        "quote": "The evaluation metrics include Arc Challenge [16], Arc Easy, MMLU [25], and GSM8K [17] benchmarks."
+      },
+      {
+        "type": "code",
+        "name": "OpenCompass",
+        "canonical": "opencompass",
+        "quote": "We evaluate inference accuracy using OpenCompass [19], a widely-adopted benchmark suite"
+      },
+      {
+        "type": "code",
+        "name": "llama.cpp (baseline)",
+        "canonical": "llama.cpp",
+        "quote": "llama.cpp [21], QNN [46], MLC-LLM [53], and LLMFlash [7]."
+      },
+      {
+        "type": "code",
+        "name": "MLC-LLM (baseline)",
+        "canonical": "mlc-llm",
+        "quote": "llama.cpp [21], QNN [46], MLC-LLM [53], and LLMFlash [7]."
+      },
+      {
+        "type": "model",
+        "name": "Mistral-7B",
+        "canonical": "mistral-7b",
+        "quote": "namely Mistral(SiLU)-7B, sparse Qwen2-7B [59], Bamboo-7B [52]"
+      },
+      {
+        "type": "model",
+        "name": "TurboSparse-Mixtral-47B",
+        "canonical": "turbosparse-mixtral-47b",
+        "quote": "and TurboSparse-Mixtral-47B [52]"
+      }
+    ]
+  },
+  "P05": {
+    "role": "unrelated",
+    "role_quote": "Highly accurate protein structure prediction with AlphaFold",
+    "entities": [
+      {
+        "type": "dataset",
+        "name": "Protein Data Bank",
+        "canonical": "pdb",
+        "quote": "the Protein Data Bank (PDB)"
+      }
+    ],
+    "notes": "Control paper outside the topic; should not be counted."
+  }
+}
