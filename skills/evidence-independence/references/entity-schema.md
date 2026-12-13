@@ -40,6 +40,7 @@ Fields:
 | `entities[].canonical` | yes | Lower-case key used for matching across papers. Two papers share an entity only if their canonical keys are equal, so pick keys deliberately: `librispeech` for every LibriSpeech split, `llama-3.2-1b` not `llama`. Record merges you made in `aliases` (below). |
 | `entities[].quote` | yes | Verbatim text from the paper (whitespace and case may differ). 8–300 characters. |
 | `entities[].own_data` | dataset/cohort only | `true` when the paper collected this data itself. Own data is only shared with another paper if that paper names it too. |
+| `entities[].baseline` | code only | `true` when the paper only compares against this code (e.g. "we compare with llama.cpp") rather than building on it or measuring with it. Baseline-only code can make a pair WEAK, never PARTIAL. |
 | `entities[].target` | result_reuse only | The `P..` id of the reused paper if it is in the set, otherwise a citation string. |
 | `notes` | no | Anything the reader should know (e.g. "only abstract available"). |
 

@@ -121,3 +121,24 @@ class PipelineTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PairRuleTest(unittest.TestCase):
+    """Direct checks of pair_level for rules the fixture set does not cover."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import build_graph
+        cls.pair_level = staticmethod(build_graph.pair_level)
+
+    def level(self, a_code, b_code, authors):
+        ia, ib = {"code": a_code}, {"code": b_code}
+        return self.pair_level("A", "B", ia, ib, {}, authors, [])[0]
+
+    def test_shared_core_code_and_author_is_partial(self):
+        self.assertEqual(self.level({"mllm": {}}, {"mllm": {}}, ["Mengwei Xu"]), "PARTIAL")
+
+    def test_baseline_only_code_with_shared_author_stays_weak(self):
+        # one paper builds on llama.cpp, the other only compares against it
+        self.assertEqual(self.level({"llama.cpp": {}}, {"llama.cpp": {"baseline": True}}, ["Ting Cao"]), "WEAK")

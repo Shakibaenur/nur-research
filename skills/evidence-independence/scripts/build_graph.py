@@ -80,8 +80,13 @@ def pair_level(a, b, ia, ib, ents, authors_shared, reuse):
     if shared["dataset"]:
         why.append("same dataset, different authors: " + ", ".join(shared["dataset"]))
         return "PARTIAL", shared, why
-    if shared["code"] and authors_shared:
-        why.append("same code (%s) and shared authors" % ", ".join(shared["code"]))
+    # Code only produces the numbers if a paper is built on it or measures with
+    # it. Two papers that merely compare against llama.cpp as a baseline do
+    # not share a measurement pipeline, so baseline-only code stays WEAK.
+    core_code = [k for k in shared["code"]
+                 if not ia["code"][k].get("baseline") and not ib["code"][k].get("baseline")]
+    if core_code and authors_shared:
+        why.append("same code (%s) and shared authors (%s)" % (", ".join(core_code), ", ".join(authors_shared[:3])))
         return "PARTIAL", shared, why
     weak = [(t, shared[t]) for t in ("benchmark", "model", "code") if shared[t]]
     if weak or authors_shared:
@@ -202,18 +207,28 @@ def main():
                 L.append("| %s–%s | %s | %s |" % (pr["a"], pr["b"], lvl, "; ".join(pr["why"]).replace("|", "/")))
     L.append("")
 
-    shared_weak = {}
+    # A shared benchmark, model or code is a common failure point only for
+    # papers that depend on it. Code a paper merely compares against is listed
+    # apart: a bug in it would not change that paper's own numbers.
+    users, baseline_only = {}, {}
     for pr in pairs:
         for t in ("benchmark", "model", "code"):
             for k in pr["shared"].get(t, []):
-                shared_weak.setdefault((t, k), set()).update([pr["a"], pr["b"]])
-    if shared_weak:
+                for pid in (pr["a"], pr["b"]):
+                    if t == "code" and idx[pid]["code"][k].get("baseline"):
+                        baseline_only.setdefault((t, k), set()).add(pid)
+                    else:
+                        users.setdefault((t, k), set()).add(pid)
+    rows = [(tk, ps) for tk, ps in users.items() if len(ps) >= 2]
+    if rows:
         L += ["## Common failure points", "",
               "Shared benchmarks, models and code do not merge families, but a flaw in any of these "
-              "(contamination, a buggy release, a quirk of one checkpoint) would affect every paper listed.", "",
-              "| type | item | papers |", "|---|---|---|"]
-        for (t, k), ps in sorted(shared_weak.items(), key=lambda kv: -len(kv[1])):
-            L.append("| %s | %s | %s |" % (t, k, ", ".join(sorted(ps))))
+              "(contamination, a buggy release, a quirk of one checkpoint) would affect every paper that "
+              "builds on or measures with it. Papers that only compare against a tool are listed separately.", "",
+              "| type | item | papers that depend on it | only as a comparison baseline |", "|---|---|---|---|"]
+        for (t, k), ps in sorted(rows, key=lambda kv: (-len(kv[1]), kv[0])):
+            L.append("| %s | %s | %s | %s |" % (t, k, ", ".join(sorted(ps)),
+                                                ", ".join(sorted(baseline_only.get((t, k), ()))) or "—"))
         L.append("")
 
     L += ["## Evidence per paper", ""]
@@ -235,10 +250,17 @@ def main():
     for pid in pids:
         L.append('  %s["%s"]' % (pid, pid + ": " + re.sub(r'["\[\]]', "", T(pid)[:40])))
     style = {"STRONG": "==>", "PARTIAL": "-->", "WEAK": "-.->"}
+    # Past ~40 weak edges the diagram stops being readable; keep the edges
+    # that change the family count and say how many weak ones were left out.
+    n_weak = sum(pr["level"] == "WEAK" for pr in pairs)
+    drop_weak = n_weak > 40
     for pr in pairs:
-        if pr["level"] in style:
+        if pr["level"] in style and not (drop_weak and pr["level"] == "WEAK"):
             L.append("  %s %s|%s| %s" % (pr["a"], style[pr["level"]], pr["level"].lower(), pr["b"]))
-    L += ["```", "",
+    L += ["```", ""]
+    if drop_weak:
+        L += ["%d weak edges are not drawn; they are listed under All dependent pairs." % n_weak, ""]
+    L += [
           "## Limits of this audit", "",
           "- Only text that could be fetched was read; paywalled papers fall back to the abstract and are marked Unknown.",
           "- Two papers share an entity only if they were given the same canonical key; a missed alias hides a dependency.",

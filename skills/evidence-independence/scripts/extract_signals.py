@@ -37,8 +37,12 @@ LINK_KINDS = [
     ("github", re.compile(r"github\.com/[^/\s]+/[^/\s#?]+", re.I)),
     ("hf_dataset", re.compile(r"huggingface\.co/datasets/[^/\s]+/[^/\s#?]+", re.I)),
     ("hf_model", re.compile(r"huggingface\.co/(?!datasets/|docs/|spaces/|blog/)[^/\s]+/[^/\s#?]+", re.I)),
-    ("data_repo", re.compile(r"(zenodo\.org|figshare\.com|kaggle\.com|osf\.io|dataverse|physionet\.org|"
-                             r"openneuro\.org|ukbiobank|paperswithcode\.com/dataset)", re.I)),
+    # keep the record path, not just the host: two papers both linking to
+    # zenodo.org share nothing unless they link to the same record
+    ("data_repo", re.compile(r"(?:zenodo\.org/(?:records?|doi)/[^\s#?]+|figshare\.com/articles/[^\s#?]+|"
+                             r"kaggle\.com/datasets/[^/\s]+/[^/\s#?]+|osf\.io/[a-z0-9]{4,}|"
+                             r"physionet\.org/content/[^/\s]+|openneuro\.org/datasets/[^/\s]+|"
+                             r"paperswithcode\.com/dataset/[^/\s#?]+)", re.I)),
 ]
 
 

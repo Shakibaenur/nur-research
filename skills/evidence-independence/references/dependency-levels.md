@@ -26,7 +26,7 @@ enough that another paper could be shown to share it.
 | level | meaning | rule (first match wins) |
 |---|---|---|
 | **STRONG** | Not independent. Count them as one piece of evidence. | One paper's `result_reuse` points at the other; or they share a `cohort`; or they share a `dataset` **and** at least one author |
-| **PARTIAL** | Partly independent. Different analysis, same raw material. | They share a `dataset` (no shared author); or they share `code` **and** at least one author |
+| **PARTIAL** | Partly independent. Different analysis, same raw material. | They share a `dataset` (no shared author); or they share `code` that neither uses only as a comparison baseline, **and** at least one author |
 | **WEAK** | Mostly independent, with a common failure mode worth naming. | They share only a `benchmark`, `model`, `code` or authors |
 | **NONE** | No shared entity found in the text that was read. | No match |
 | **UNKNOWN** | Cannot judge. | Either paper was read from its abstract only, or has no extracted entities |

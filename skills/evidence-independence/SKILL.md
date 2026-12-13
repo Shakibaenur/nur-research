@@ -94,6 +94,10 @@ Choices that decide the answer:
 - **A paper's own new data** gets `own_data: true` and a key specific to it
   (`melt-device-traces-2024`), so it only matches a paper that names the same
   data.
+- **Code a paper only compares against** ("we compare with llama.cpp and
+  MNN") gets `baseline: true`. Code a paper is built on or measures with gets
+  no flag. A comparison baseline does not produce the paper's own numbers, so
+  it never makes a pair PARTIAL and is listed apart in the failure points.
 - Put the claim in `_claim` at the top of the file.
 
 Do not add an entity you cannot quote. If the text is silent on something you

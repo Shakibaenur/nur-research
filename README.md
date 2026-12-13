@@ -53,13 +53,28 @@ shared entities into levels are written down in
 [`dependency-levels.md`](skills/evidence-independence/references/dependency-levels.md)
 and applied by code, so the same reading always gives the same answer.
 
-### Example
+### Examples
 
-[`examples/on-device-llm`](skills/evidence-independence/examples/on-device-llm/report.md)
-audits four on-device LLM papers (MELT, MobileLLM, MobileAIBench,
-PowerInfer-2) plus AlphaFold as an off-topic control. Result: 4 independent
-families, AlphaFold correctly excluded, and `llama.cpp` flagged as a shared
-dependency of three of the four papers.
+**[28 papers on running LLMs on phones](skills/evidence-independence/examples/on-device-llm-28/report.md)**:
+the claim is "LLMs can run on smartphones at practical speed and accuracy".
+All 28 papers were read in full, and the 173 extracted facts all carry a
+verified quote.
+
+- 23 papers support the claim (or support it in part). They form **between 21
+  and 23 independent evidence families**.
+- One lab cluster merges: llm.npu, EdgeMoE and ElastiLM share authors and are
+  all built on the same `mllm` engine.
+- 5 papers are left out of the count, each for a stated reason. One
+  contradicts the claim (latency over 30 s); four measure something else
+  (energy, carbon, benchmark accuracy, Jetson boards).
+- The bigger risk is not double counting but a single point of failure. **12
+  papers produce their own numbers with `llama.cpp`**, and 6 more only use it
+  as a comparison baseline. A bug or quirk in one runtime would move most of
+  this literature at once. Count-based reviews miss that; this report lists it.
+
+**[5-paper smoke test](skills/evidence-independence/examples/on-device-llm/report.md)**:
+MELT, MobileLLM, MobileAIBench and PowerInfer-2, plus AlphaFold as an
+off-topic control. Result: 4 families, with AlphaFold correctly excluded.
 
 ### Install
 

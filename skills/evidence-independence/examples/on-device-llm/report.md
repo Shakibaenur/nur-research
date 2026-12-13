@@ -38,16 +38,16 @@ Not counted because their role is not 'supports' or 'mixed': P05 (unrelated).
 
 ## Common failure points
 
-Shared benchmarks, models and code do not merge families, but a flaw in any of these (contamination, a buggy release, a quirk of one checkpoint) would affect every paper listed.
+Shared benchmarks, models and code do not merge families, but a flaw in any of these (contamination, a buggy release, a quirk of one checkpoint) would affect every paper that builds on or measures with it. Papers that only compare against a tool are listed separately.
 
-| type | item | papers |
-|---|---|---|
-| code | llama.cpp | P01, P03, P04 |
-| benchmark | hellaswag | P01, P02 |
-| benchmark | winogrande | P01, P02 |
-| model | mistral-7b | P01, P04 |
-| code | mlc-llm | P01, P04 |
-| benchmark | arc | P02, P04 |
+| type | item | papers that depend on it | only as a comparison baseline |
+|---|---|---|---|
+| code | llama.cpp | P01, P03, P04 | — |
+| benchmark | arc | P02, P04 | — |
+| benchmark | hellaswag | P01, P02 | — |
+| benchmark | winogrande | P01, P02 | — |
+| code | mlc-llm | P01, P04 | — |
+| model | mistral-7b | P01, P04 | — |
 
 ## Evidence per paper
 
