@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.jpg" alt="Nur Research. Fifty papers agree. But are they really fifty pieces of evidence? A tower of ten blue blocks balances on one small red block." width="100%">
+  <img src="assets/cover.jpg" alt="Nur Research. Ten papers can cast one shadow. A blue owl in round glasses shines a torch at ten papers in a row, and only one shadow falls on the wall." width="100%">
 </p>
 
 <p align="center">
