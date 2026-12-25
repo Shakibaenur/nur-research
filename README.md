@@ -1,6 +1,23 @@
-# Nur Research
+<p align="center">
+  <img src="assets/cover.jpg" alt="Nur Research. Fifty papers agree. But are they really fifty pieces of evidence? A tower of ten blue blocks balances on one small red block." width="100%">
+</p>
 
-**Fifty papers agree. But are they really fifty pieces of evidence?**
+<p align="center">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code-2f6fff?style=flat-square" alt="Works with Claude Code">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6fff?style=flat-square" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/python-3.8%2B-2f6fff?style=flat-square" alt="Python 3.8 or newer">
+  <img src="https://img.shields.io/badge/packages%20to%20install-0-e8502f?style=flat-square" alt="No packages to install">
+</p>
+
+<p align="center">
+  <a href="#what-it-found-in-28-real-papers">Results</a> ·
+  <a href="#try-it">Try it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#what-it-cannot-do">Limits</a> ·
+  <a href="#help-make-it-better">Contribute</a>
+</p>
+
+# Nur Research
 
 Papers often share a dataset, a lab, a piece of software, or even each other's
 numbers. Count them one by one and the evidence looks stronger than it is.
