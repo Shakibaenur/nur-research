@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.jpg" alt="Nur Research. Ten papers can cast one shadow. A blue owl in round glasses shines a torch at ten papers in a row, and only one shadow falls on the wall." width="100%">
+  <img src="assets/cover.jpg" alt="Nur Research. Ten papers. One source. Ten papers float in the dark, and together they cast one shadow on the wall: a big number 1." width="100%">
 </p>
 
 <p align="center">
