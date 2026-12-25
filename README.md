@@ -1,84 +1,40 @@
 # Nur Research
 
-Open-source AI agent skills that help researchers find the weak points in
-their evidence **before** reviewers do.
+**Fifty papers agree. But are they really fifty pieces of evidence?**
 
-Each skill is a folder with a `SKILL.md` (instructions an AI coding agent such
-as Claude Code follows) plus small, dependency-free Python scripts that do the
-deterministic parts: fetching papers, checking quotes, applying rules. The
-model reads; the scripts count and verify.
+Papers often share a dataset, a lab, a piece of software, or even each other's
+numbers. Count them one by one and the evidence looks stronger than it is.
 
-| Skill | Status | Question it answers |
+Nur Research is a set of free, open-source skills for AI agents such as Claude
+Code. They help you find weak points in your evidence *before* a reviewer does.
+
+| Skill | The question it answers | Status |
 |---|---|---|
-| [`evidence-independence`](skills/evidence-independence/) | v0.1 | *These papers agree, but how many independent pieces of evidence are they really?* |
-| `amendment-impact` | planned | *I changed an eligibility criterion mid-review. Which screening decisions does that touch?* |
+| [`evidence-independence`](skills/evidence-independence/) | These papers agree, but how many independent pieces of evidence are they? | v0.1, ready to use |
+| `amendment-impact` | I changed an inclusion rule in the middle of my review. Which decisions does that affect? | Planned |
 
----
+## What it found in 28 real papers
 
-## evidence-independence
+We tested one claim: *"Large language models can run on smartphones at
+practical speed and accuracy."* All 28 papers were read in full.
 
-> 50 papers support a claim. If 30 of them analysed the same dataset, reused
-> one paper's numbers, or came from the same lab, they are not 50 pieces of
-> evidence.
+| | |
+|---|---|
+| Papers that support the claim, fully or partly | **23** |
+| Independent evidence families they form | **21 to 23** |
+| Of those 23, papers whose own numbers come from one tool, `llama.cpp` | **10** |
+| Recorded facts with a checked quote from the paper | **173** |
 
-Give the agent a list of papers (DOIs, arXiv IDs) and the claim they support.
-It returns:
+So the papers are mostly independent, which is good news. The risk is somewhere
+else: a bug in one piece of software could affect ten of them at once. A simple
+paper count would never show you that.
 
-- the number of **independent evidence families**, as a range
-  (strict / conservative);
-- every dependent pair, classified **STRONG** (shared cohort, reused results,
-  same data + same authors), **PARTIAL** (same dataset, different team) or
-  **WEAK** (shared benchmark, model or code);
-- **common failure points**: benchmarks, checkpoints and libraries that many
-  papers lean on;
-- papers it could not read, listed as **Unknown** and never counted as
-  independent;
-- a mermaid graph, and for every link the **verbatim sentence** from the
-  paper that supports it.
+[Read the full report](skills/evidence-independence/examples/on-device-llm-28/report.md)
+or a [small 5-paper example](skills/evidence-independence/examples/on-device-llm/report.md).
 
-### How it works
+## Try it
 
-```
-paper IDs + claim
-  → fetch_papers.py      arXiv / OpenAlex / Crossref: full text, links, authors
-  → extract_signals.py   where to look: data, benchmark, model, code, reuse sentences
-  → agent reads papers   entities.json: each dataset/model/... with a verbatim quote
-  → check_quotes.py      rejects any claim whose quote is not in the paper
-  → build_graph.py       pair levels, evidence families, report.md
-```
-
-The quote check is the point: the agent cannot add a dependency it cannot
-quote, so the report never rests on an invented fact. The rules that turn
-shared entities into levels are written down in
-[`dependency-levels.md`](skills/evidence-independence/references/dependency-levels.md)
-and applied by code, so the same reading always gives the same answer.
-
-### Examples
-
-**[28 papers on running LLMs on phones](skills/evidence-independence/examples/on-device-llm-28/report.md)**:
-the claim is "LLMs can run on smartphones at practical speed and accuracy".
-All 28 papers were read in full, and the 173 extracted facts all carry a
-verified quote.
-
-- 23 papers support the claim (or support it in part). They form **between 21
-  and 23 independent evidence families**.
-- One lab cluster merges: llm.npu, EdgeMoE and ElastiLM share authors and are
-  all built on the same `mllm` engine.
-- 5 papers are left out of the count, each for a stated reason. One
-  contradicts the claim (latency over 30 s); four measure something else
-  (energy, carbon, benchmark accuracy, Jetson boards).
-- The bigger risk is not double counting but a single point of failure. **12
-  papers produce their own numbers with `llama.cpp`**, and 6 more only use it
-  as a comparison baseline. A bug or quirk in one runtime would move most of
-  this literature at once. Count-based reviews miss that; this report lists it.
-
-**[5-paper smoke test](skills/evidence-independence/examples/on-device-llm/report.md)**:
-MELT, MobileLLM, MobileAIBench and PowerInfer-2, plus AlphaFold as an
-off-topic control. Result: 4 families, with AlphaFold correctly excluded.
-
-### Install
-
-**Claude Code**
+**1. Install** (Claude Code):
 
 ```bash
 git clone https://github.com/Shakibaenur/nur-research.git
@@ -86,57 +42,99 @@ mkdir -p ~/.claude/skills
 cp -r nur-research/skills/evidence-independence ~/.claude/skills/
 ```
 
-Then ask, for example: *"Here are 12 arXiv IDs on quantized LLMs on phones.
-How independent is the evidence that 4-bit quantization keeps accuracy?"*
+**2. Ask in plain words:**
 
-**Other agents** (Codex CLI, Gemini CLI, Cursor, …): copy the
-`skills/evidence-independence` folder to wherever your agent loads
-`SKILL.md` skills from, or point the agent at `SKILL.md` directly.
+> Here are 12 arXiv IDs on quantized LLMs on phones. How independent is the
+> evidence that 4-bit quantization keeps accuracy?
 
-**Requirements:** Python 3.8+, no packages. `pdftotext` (poppler) is optional
-and lets the fetcher read open-access PDFs when no arXiv HTML exists.
-Everything it calls is free: arXiv, OpenAlex and Crossref. For heavy use, get a
-free OpenAlex key at https://openalex.org/settings/api and
-`export OPENALEX_API_KEY=...`.
+You need a list of papers (DOIs, arXiv IDs or links; 5 to 50 works well) and
+the claim they are supposed to support.
 
-### Limits (read these)
+**3. Read the report.** It gives you:
 
-- Only fetchable text is read. Paywalled papers fall back to the abstract and
-  are reported as Unknown. You can drop your own text into `text/Pxx.txt`.
-- Two papers share something only if the agent gave it the same canonical key.
-  A missed alias hides a dependency; a wrong merge invents one. The report
-  lists every shared key so you can check.
-- Dependencies a paper does not mention (same annotators, unpublished shared
-  data) are invisible to any text-based tool.
-- "No shared entity found" is not proof of independence.
+- the number of independent evidence families, as a range;
+- which papers are connected, how strongly, and the exact sentence that shows it;
+- the datasets, models and software that many of the papers rely on;
+- the papers it could not read, marked **Unknown** and never counted as independent.
 
-### Related tools
+<details>
+<summary>Requirements and other agents</summary>
 
-This skill sits next to, not on top of, existing work:
-[GROOVE](https://es.cochrane.org/es/groovetool) measures primary-study overlap
-between systematic reviews in an overview; GWAS sample-overlap methods detect
-shared participants from summary statistics;
-[LaunderBench](https://arxiv.org/abs/2611.38579) tests whether research agents
-notice echoed sources. As far as we know, none of them audits a set of
-papers for shared datasets, benchmarks, models, code and reused results and
-turns that into an evidence-family count. If you know of one, please open an
-issue.
+- Python 3.8 or newer. No packages to install.
+- Optional: `pdftotext` (from poppler), to read open-access PDFs when a paper
+  has no HTML version on arXiv.
+- Paper data comes from arXiv, OpenAlex and Crossref, which are free. For heavy
+  use, get a free key at https://openalex.org/settings/api and run
+  `export OPENALEX_API_KEY=...`.
+- Codex CLI, Gemini CLI, Cursor and others: copy the
+  `skills/evidence-independence` folder to wherever your agent loads `SKILL.md`
+  skills, or point the agent at that file.
 
-### Tests
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your papers<br/>and claim] --> B[Fetch<br/>the text]
+    B --> C[Agent reads<br/>each paper]
+    C --> D{Is the quote<br/>in the paper?}
+    D -- no --> X[Rejected]
+    D -- yes --> E[Fixed rules<br/>group the papers]
+    E --> F[Report]
+```
+
+The AI reads. Plain scripts check and count. **If a quote is not in the paper,
+the link it supports is thrown out**, so the agent cannot invent a connection.
+
+Each pair of papers gets one level:
+
+| Level | Meaning |
+|---|---|
+| **Strong** | One reuses the other's results, or they share a cohort, or the same data and an author |
+| **Partial** | Same dataset, or the same code and an author |
+| **Weak** | Only a benchmark, model, code or author in common |
+| **Unknown** | The full text could not be read, or nothing usable was found in it |
+
+The strict count joins only Strong pairs. The careful count also joins Partial
+pairs. That is why the answer is a range. The exact rules are in
+[`dependency-levels.md`](skills/evidence-independence/references/dependency-levels.md).
+
+## What it cannot do
+
+- It cannot read paywalled papers. You can add their text yourself.
+- It cannot see links that a paper does not mention, such as unpublished shared data.
+- It can miss a link when two papers use different names for the same thing. The
+  report lists every shared item so you can check.
+- "No shared item found" does not prove that papers are independent.
+- It says nothing about the quality of a paper, only how to count it.
+
+## Related work
+
+- [GROOVE](https://es.cochrane.org/es/groovetool) measures how much systematic
+  reviews overlap in the studies they include.
+- [LaunderBench](https://arxiv.org/abs/2611.38579) tests whether research agents
+  notice repeated sources.
+
+We have not found another tool that checks a set of papers for shared data,
+models, code and reused results, and turns that into a count. If you know one,
+please open an issue.
+
+## Help make it better
+
+The most useful thing you can send is a real case: a set of papers where the
+report got a link wrong, or missed one.
+[Open an issue](https://github.com/Shakibaenur/nur-research/issues).
+
+To run the tests (offline, no setup):
 
 ```bash
 python3 -m unittest discover tests
 ```
 
-Offline tests with synthetic papers cover every level (STRONG, PARTIAL, WEAK,
-UNKNOWN), alias merging, a same-surname author collision, and rejection of an
-invented quote.
-
-## Contributing
-
-Issues with real cases are the most useful contribution: a set of papers
-where the audit got a dependency wrong, or a dependency it should have found.
+If this saved you from counting the same evidence twice, a star helps other
+researchers find it.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Made by Shakiba ([Algonur](https://algonur.com)).
